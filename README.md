@@ -40,6 +40,28 @@ Or with no build step, from a CDN:
 </script>
 ```
 
+### From source (before the npm release, or to self-host the script)
+
+The package is not on npm yet, so the commands above only work once `v2.0.0` is published. Until then (or if you prefer to host the file yourself) build it from this repository:
+
+```sh
+git clone https://github.com/lucaslobasso/js-logger
+cd js-logger
+npm install
+npm run build        # writes dist/jsLogger.global.js (about 2.5 KB min+brotli)
+```
+
+Copy `dist/jsLogger.global.js` to your own site and load it with a plain script tag. It defines the global `jsLogger`:
+
+```html
+<script src="/js/jsLogger.global.js"></script>
+<script>
+  jsLogger.init({ endpoint: '/logs', app: 'shop' });
+</script>
+```
+
+Every release will also attach `jsLogger.global.js` to its [GitHub release](https://github.com/lucaslobasso/js-logger/releases). Download it from there and host it yourself; GitHub release downloads are not meant to be used directly as a CDN.
+
 ## Quick start
 
 ```js
